@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nima Yaghmaei · Epidemiologist</title>
+<meta name="description" content="Nima Yaghmaei is a Canadian epidemiologist at the KIT Institute (Amsterdam) and PhD candidate at UMC Utrecht, working on health data and health systems in crisis and conflict settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #5f6b6f;
+    --line: #e3ddd2;
+    --accent: #1d6b6a;
+    --accent-soft: #dcebe8;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Work Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: Lora, Georgia, serif; font-weight: 600; line-height: 1.2; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247,244,238,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { max-width: 1040px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: Lora, serif; font-weight: 600; font-size: 20px; color: var(--ink); }
+  .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--muted); font-size: 15px; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .menu-btn { display: none; background: none; border: 0; font-size: 24px; cursor: pointer; color: var(--ink); }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  section > h2 { font-size: 34px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 36px; max-width: 640px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; padding-top: 80px; }
+  .photo {
+    width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
+    background: var(--accent-soft); display: grid; place-items: center;
+    font-family: Lora, serif; font-size: 72px; color: var(--accent);
+  }
+  .photo { position: relative; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero h1 { font-size: 52px; margin: 0; }
+  .tagline { font-family: Lora, serif; font-style: italic; color: var(--muted); font-size: 19px; margin: 0 0 22px; padding-left: 16px; border-left: 3px solid var(--accent); max-width: 560px; }
+  .role { font-weight: 500; margin: 10px 0 18px; line-height: 1.6; }
+  .socials { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 6px 14px; font-size: 14px; color: var(--ink);
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .about { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .about p { margin: 0 0 14px; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,42,46,.07); }
+  .card h3 { font-size: 19px; margin: 6px 0 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .meta { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .02em; }
+  .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 2px 8px; }
+
+  /* publications */
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { padding: 16px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+  .pubs .yr { font-family: Lora, serif; color: var(--accent); font-size: 18px; }
+  .pubs .title { font-weight: 600; }
+  .pubs .authors, .pubs .venue { font-size: 14px; color: var(--muted); }
+  .pubs .venue em { color: var(--ink); }
+  .me { color: var(--ink); font-weight: 600; }
+  h3.sub { font-size: 20px; margin: 40px 0 8px; }
+
+  .extra { display: none; }
+  .show-all .extra { display: block; }
+  .show-all li.extra { display: grid; }
+  .more-btn {
+    margin-top: 24px; background: none; border: 1px solid var(--accent); color: var(--accent);
+    border-radius: 999px; padding: 8px 20px; font: inherit; font-size: 15px; cursor: pointer;
+  }
+  .more-btn:hover { background: var(--accent); color: #fff; }
+
+  /* teaching */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .course { margin-bottom: 18px; }
+  .course strong { display: block; }
+  .course span { color: var(--muted); font-size: 15px; }
+  .talk { padding: 14px 0; border-top: 1px solid var(--line); }
+  .talk .title { font-weight: 600; }
+  .talk .where { color: var(--muted); font-size: 14px; }
+
+  /* travel map */
+  .map-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; position: relative; }
+  #world { width: 100%; height: auto; display: block; }
+  #world .country { fill: #e6e0d5; stroke: #fff; stroke-width: .4; }
+  #world .visited { fill: var(--accent); cursor: pointer; transition: fill .15s; }
+  #world .visited:hover, #world .visited.hover { fill: #c2703d; }
+  #world .dot { stroke: #fff; stroke-width: 1; }
+  .map-tip {
+    position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px;
+    padding: 4px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; white-space: nowrap;
+  }
+  .map-stats { display: flex; gap: 28px; margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+  .map-stats strong { font-family: Lora, serif; font-size: 28px; color: var(--accent); display: block; line-height: 1.1; }
+  .map-hint { font-size: 13px; color: var(--muted); margin: 10px 4px 0; }
+
+  .modal { position: fixed; inset: 0; background: rgba(20,24,26,.6); display: none; place-items: center; z-index: 50; padding: 20px; }
+  .modal.open { display: grid; }
+  .modal-card { background: var(--card); border-radius: var(--radius); padding: 24px; width: min(720px, 100%); max-height: 86vh; overflow: auto; position: relative; }
+  .modal-card h3 { margin: 0 0 2px; font-size: 26px; }
+  .modal-card .note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .modal-close { position: absolute; top: 12px; right: 14px; background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); }
+  .modal-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .modal-photos figure { margin: 0; cursor: zoom-in; }
+  .modal-photos img, .modal-photos .empty { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; background: var(--accent-soft); }
+  .modal-photos .empty { display: grid; place-items: center; color: var(--accent); font-size: 12px; cursor: default; }
+  .modal-photos figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(20,24,26,.92); display: none; place-items: center; z-index: 60; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 8px; }
+  .lightbox p { color: #fff; text-align: center; margin: 10px 0 0; }
+
+  /* contact */
+  .contact-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; max-width: 640px; }
+  .contact-box p { margin: 0 0 12px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 24px; }
+
+  @media (max-width: 760px) {
+    .tagline { text-align: left; margin-left: auto; margin-right: auto; }
+    body { font-size: 16px; }
+    .menu-btn { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 12px 24px; }
+    .hero { grid-template-columns: 1fr; gap: 24px; text-align: center; padding-top: 48px; }
+    .photo { width: 180px; height: 180px; margin: 0 auto; font-size: 56px; }
+    .hero h1 { font-size: 40px; }
+    .socials { justify-content: center; }
+    .about, .two-col { grid-template-columns: 1fr; }
+    .modal-photos { grid-template-columns: 1fr 1fr; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Nima Yaghmaei</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links" onclick="this.classList.remove('open')">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#teaching">Teaching &amp; Talks</a></li>
+      <li><a href="#life">Beyond Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="hero">
+      <div class="photo">
+        <!-- Put your photo in the images folder as profile.jpg -->
+        <img src="images/profile.jpg" alt="Nima Yaghmaei" onerror="this.remove()">
+        <span aria-hidden="true">NY</span>
+      </div>
+      <div>
+        <h1>Nima Yaghmaei</h1>
+        <p class="role">Epidemiologist · KIT Institute<br>PhD Candidate · UMC Utrecht</p>
+        <blockquote class="tagline">In the age of data, it is a must that health systems in crises are provided with the right tools for evidence-informed decision making.</blockquote>
+        <div class="socials">
+          <a class="pill" href="https://www.linkedin.com/in/nimayagh/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill" href="mailto:n.yaghmaei@kit.nl">Email</a>
+          <!-- Add more, e.g. Google Scholar or ORCID:
+          <a class="pill" href="https://orcid.org/XXXX">ORCID</a> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="about">
+      <div>
+        <p>I'm a Canadian epidemiologist based in Amsterdam. My work sits where health data meets crisis: how health systems keep working during conflict and disaster, and how evidence can actually reach the people making decisions there.</p>
+        <p>At the KIT Institute I work on nutrition, health system resilience, and monitoring and evaluation, with much of my recent research focused on Afghanistan. I'm part of KIT's Centre for Health Systems in Fragile &amp; Conflict-Affected Settings and the Crisis and Conflict Epidemiology Lab.</p>
+      </div>
+      <div>
+        <p>I'm also doing a PhD at the Julius Center, UMC Utrecht, on <em>harnessing and utilizing health data for evidence-informed decision-making in crisis settings</em>, drawing on work in South Sudan and Afghanistan. I'm supervised by Dr. Joyce Browne, Dr. Sandra Alba and Dr. Amrish Baidjoe.</p>
+        <p>Before KIT, I advised nutrition programmes in eastern Ethiopia and worked at the Centre for Research on the Epidemiology of Disasters (CRED) in Brussels. Outside work, you'll find me reading history, studying maps, playing sports or somewhere outdoors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH ===== -->
+  <section id="research">
+    <h2>Research</h2>
+    <p class="lead">Peer-reviewed articles and reports on health systems, nutrition, disasters and health information in crisis settings.</p>
+
+    <h3 class="sub">Journal Articles</h3>
+    <ul class="pubs" id="pub-list">
+      <li><span class="yr">2026</span><div>
+        <div class="title"><a href="https://doi.org/10.1136/bmj-2026-479016" target="_blank" rel="noopener">The peace pill: an overdue prescription for the Eastern Mediterranean Region</a></div>
+        <div class="authors">Karamouzian M, McKee M, <span class="me">Yaghmaei N</span>, Blanchet K, Majrooh W, Zeinali Z, Lami F, Barakat S, Nuwayhid I, Siddiqi S</div>
+        <div class="venue"><em>BMJ</em> 393: e479016</div>
+      </div></li>
+      <li><span class="yr">2026</span><div>
+        <div class="title"><a href="https://doi.org/10.1007/s44250-026-00376-1" target="_blank" rel="noopener">Physician-to-population ratios and geographic disparities in Afghanistan's healthcare system</a></div>
+        <div class="authors">Azimi M, Neyazi N, <span class="me">Yaghmaei N</span>, Mirzazadeh A, Sadaat SI, Ibrahimi AG</div>
+        <div class="venue"><em>Discover Health Systems</em> 5, 37</div>
+      </div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="title"><a href="https://doi.org/10.1371/journal.pgph.0004700" target="_blank" rel="noopener">The Gaza health information system: Rebuilding for a resilient future</a></div>
+        <div class="authors"><span class="me">Yaghmaei N</span>, Rood E, Arafeh A, Whaidi Z, Zeidan W, Spiegel PB, Baidjoe AY</div>
+        <div class="venue"><em>PLOS Global Public Health</em></div>
+      </div></li>
+      <li><span class="yr">2025</span><div>
+        <div class="title"><a href="https://link.springer.com/article/10.1186/s13031-025-00663-3" target="_blank" rel="noopener">Assessing the health workforce in Afghanistan: a situational analysis into the country's capacity for universal health coverage</a></div>
+        <div class="authors">Neyazi N, <span class="me">Yaghmaei N</span>, Ahmadzai M, Kleipool E, Naumann N, Wassenaar M, Omar MH, Gedik FG, Alba S, Dieleman M, Ibrahimi AG, AbouZeid A</div>
+        <div class="venue"><em>Conflict and Health</em></div>
+      </div></li>
+      <li><span class="yr">2024</span><div>
+        <div class="title"><a href="https://doi.org/10.4081/gh.2024.1284" target="_blank" rel="noopener">Geospatial tools and data for health service delivery: opportunities and challenges across the disaster management cycle</a></div>
+        <div class="authors">Hierink F, <span class="me">Yaghmaei N</span>, Bakker MI, Ray N, van den Homberg M</div>
+        <div class="venue"><em>Geospatial Health</em></div>
+      </div></li>
+      <li class="extra"><span class="yr">2024</span><div>
+        <div class="title"><a href="https://gh.bmj.com/content/bmjgh/9/3/e013917.full.pdf" target="_blank" rel="noopener">Aligning the principles and practice of research integrity and research fairness in global health: a mixed-methods study</a></div>
+        <div class="authors">Sempa JB, Patil R, Mathewson JD, Kabelka H, <span class="me">Yaghmaei N</span>, Coleman H, Sohoni P, Straetemans M, Gopalakrishna G, Wienia M, Kombe F, Alba S</div>
+        <div class="venue"><em>BMJ Global Health</em></div>
+      </div></li>
+      <li class="extra"><span class="yr">2021</span><div>
+        <div class="title"><a href="https://bmjopen.bmj.com/content/11/6/e047464" target="_blank" rel="noopener">Factors influencing the readiness to tackle the burden of ischaemic heart disease in India: a systematic review protocol</a></div>
+        <div class="authors">Bhattacharjee S, <span class="me">Yaghmaei N</span>, Phuong CTL, Neupane D</div>
+        <div class="venue"><em>BMJ Open</em></div>
+      </div></li>
+      <li class="extra"><span class="yr">2019</span><div>
+        <div class="title"><a href="https://link.springer.com/article/10.1186/s12992-019-0502-x" target="_blank" rel="noopener">The use of stunting as a nutrition indicator in Yemen civil war</a></div>
+        <div class="authors"><span class="me">Yaghmaei N</span>, Guha-Sapir D</div>
+        <div class="venue"><em>Globalization and Health</em></div>
+      </div></li>
+
+      <!-- reports -->
+      <li class="extra"><span class="yr">2020</span><div>
+        <div class="title"><a href="https://www.preventionweb.net/files/74124_humancostofdisasters20002019reportu.pdf" target="_blank" rel="noopener">The Human Cost of Disasters (2000–2019)</a></div>
+        <div class="venue">Report · Centre for Research on the Epidemiology of Disasters</div>
+      </div></li>
+      <li class="extra"><span class="yr">2019</span><div>
+        <div class="title"><a href="https://www.cred.be/sites/default/files/CredCrunch56.pdf" target="_blank" rel="noopener">Disasters in Africa: 20 Year Review (2000–2019)</a></div>
+        <div class="venue">Report · CRED</div>
+      </div></li>
+      <li class="extra"><span class="yr">2019</span><div>
+        <div class="title"><a href="https://www.cred.be/sites/default/files/CREDNaturalDisaster2018.pdf" target="_blank" rel="noopener">2018 Annual Disasters Statistics Report</a></div>
+        <div class="venue">Report · CRED</div>
+      </div></li>
+      <li class="extra"><span class="yr">2019</span><div>
+        <div class="title"><a href="https://www.preventionweb.net/files/65061_credcrunch54.pdf" target="_blank" rel="noopener">Disasters 2018: Year in Review</a></div>
+        <div class="venue">Report · CRED</div>
+      </div></li>
+    </ul>
+    <button class="more-btn" data-target="pub-list">Show all publications &amp; reports</button>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <h2>Projects &amp; Fieldwork</h2>
+    <p class="lead">Evaluations, surveys and health system assessments across 12 countries, mostly with KIT, UNICEF, WHO and ministries of health.</p>
+
+    <div class="grid" id="project-grid">
+      <div class="card"><span class="meta">2025 · AFGHANISTAN</span>
+        <h3>Disaster impact mapping for health facilities</h3>
+        <p>Project lead. Developed a method to assess disaster risk to Afghan hospitals, producing direct and indirect risk maps and tools for operational decisions.</p>
+        <div class="tags"><span class="tag">KIT</span><span class="tag">GIS</span></div></div>
+      <div class="card"><span class="meta">2025 · SIERRA LEONE</span>
+        <h3>Newborn programme evaluation</h3>
+        <p>Formative and summative evaluation of a UNICEF and Ministry of Health newborn mortality programme: protocols, field team support and stakeholder engagement.</p>
+        <div class="tags"><span class="tag">UNICEF</span><span class="tag">KIT</span></div></div>
+      <div class="card"><span class="meta">2025 · AFGHANISTAN</span>
+        <h3>Health management information system monitoring</h3>
+        <p>Ongoing nationwide monitoring of the health information system, managing and analysing large datasets.</p>
+        <div class="tags"><span class="tag">UNICEF</span><span class="tag">Particip</span></div></div>
+      <div class="card"><span class="meta">2024 · AFGHANISTAN</span>
+        <h3>Health workforce analysis</h3>
+        <p>Technical lead on a system-wide assessment of health workforce capacity, with recommendations for WHO and the Ministry of Public Health.</p>
+        <div class="tags"><span class="tag">WHO EMRO</span><span class="tag">KIT</span></div></div>
+      <div class="card"><span class="meta">2024 · AFGHANISTAN</span>
+        <h3>Afghanistan Health Survey</h3>
+        <p>Nutrition technical lead on a nationally representative survey of nutrition, maternal and child health: anthropometric data quality and training of trainers.</p>
+        <div class="tags"><span class="tag">USAID</span><span class="tag">Gavi</span><span class="tag">Gates Foundation</span></div></div>
+      <div class="card"><span class="meta">2023 · AFGHANISTAN</span>
+        <h3>Safe-Prep tool</h3>
+        <p>Principal investigator. A simplified disaster-preparedness assessment for health facilities, built through a Delphi process with international experts.</p>
+        <div class="tags"><span class="tag">CRIMEDIM</span><span class="tag">KIT</span></div></div>
+
+      <div class="card extra"><span class="meta">2023 · AFGHANISTAN</span>
+        <h3>Monitoring ICRC-supported hospitals</h3>
+        <p>Led the sub-project assessing facility functionality: data management and analysis.</p>
+        <div class="tags"><span class="tag">ICRC</span><span class="tag">Particip</span></div></div>
+      <div class="card extra"><span class="meta">2023 · NEPAL</span>
+        <h3>Inspire to Care (I2C)</h3>
+        <p>Implementation assessment of a disability prevention and treatment project: baseline assessment and preparation for midline and endline.</p>
+        <div class="tags"><span class="tag">Karuna</span><span class="tag">UBS Foundation</span></div></div>
+      <div class="card extra"><span class="meta">2023 · WEST AFRICA</span>
+        <h3>KRC2 programme evaluation</h3>
+        <p>Mixed-methods evaluation of stunting prevention in Burkina Faso, Liberia, Mali, Niger and Nigeria, with secondary analysis of DHS/MICS data.</p>
+        <div class="tags"><span class="tag">UNICEF WCARO</span></div></div>
+      <div class="card extra"><span class="meta">2022 · AFGHANISTAN</span>
+        <h3>National drug quality assessment</h3>
+        <p>National assessment of drug quality at health facilities: data management and analysis.</p>
+        <div class="tags"><span class="tag">MOPH</span><span class="tag">Particip</span></div></div>
+      <div class="card extra"><span class="meta">2022 · SOUTH SUDAN</span>
+        <h3>Boma Health Initiative impact assessment</h3>
+        <p>Impact evaluation of a community health worker programme using time-series and geospatial analysis of care use among under-fives.</p>
+        <div class="tags"><span class="tag">HPF3</span><span class="tag">KIT</span></div></div>
+      <div class="card extra"><span class="meta">2022 · MOZAMBIQUE</span>
+        <h3>WASH and nutrition behaviour</h3>
+        <p>Mixed-methods study of WASH and nutrition knowledge, attitudes and practices in two provinces. Designed sampling and data collection tools.</p>
+        <div class="tags"><span class="tag">UNICEF</span><span class="tag">WEConsult</span></div></div>
+      <div class="card extra"><span class="meta">2022 · SIERRA LEONE</span>
+        <h3>Caring for Caregivers</h3>
+        <p>Monitoring and quality assurance for a pilot programme, from enumerator training to clean analysis-ready data.</p>
+        <div class="tags"><span class="tag">UNICEF</span><span class="tag">Wits University</span></div></div>
+      <div class="card extra"><span class="meta">2021 · SOUTH SUDAN</span>
+        <h3>COVID-19 impact on health services</h3>
+        <p>Time-series analysis of how COVID-19 affected service delivery, with a report to guide resource allocation.</p>
+        <div class="tags"><span class="tag">Crown Agents</span></div></div>
+      <div class="card extra"><span class="meta">2021 · AFGHANISTAN</span>
+        <h3>COVID-19 capacity assessment</h3>
+        <p>Assessment of health system capacity to manage COVID-19.</p>
+        <div class="tags"><span class="tag">MOPH</span><span class="tag">Particip</span></div></div>
+      <div class="card extra"><span class="meta">2020 · GLOBAL</span>
+        <h3>Human Cost of Disasters</h3>
+        <p>A 20-year global report on the human and economic toll of natural disasters, released with the UN.</p>
+        <div class="tags"><span class="tag">CRED</span><span class="tag">UNDRR</span></div></div>
+      <div class="card extra"><span class="meta">2019 · GLOBAL</span>
+        <h3>EM-DAT international disaster database</h3>
+        <p>Maintained the database and published regular global overview reports on natural and technological disasters.</p>
+        <div class="tags"><span class="tag">CRED</span><span class="tag">USAID</span></div></div>
+      <div class="card extra"><span class="meta">2018 · ETHIOPIA</span>
+        <h3>GROW project</h3>
+        <p>Nutrition advisor on a programme combining community education, WASH construction and agricultural development.</p>
+        <div class="tags"><span class="tag">CARE Canada</span><span class="tag">Cuso</span></div></div>
+    </div>
+    <button class="more-btn" data-target="project-grid">Show all 18 projects</button>
+  </section>
+
+  <!-- ===== TEACHING & TALKS ===== -->
+  <section id="teaching">
+    <h2>Teaching &amp; Talks</h2>
+    <p class="lead">I teach on the Master of Public Health programme at KIT and present at conferences on health systems, disasters and geospatial health.</p>
+    <div class="two-col">
+      <div>
+        <h3 class="sub" style="margin-top:0">Lectures at KIT</h3>
+        <div class="course"><strong>Basic Research Methods</strong><span>Measures of disease occurrence · Measures of impact · Estimating with statistical confidence · Association, causality &amp; risk</span></div>
+        <div class="course"><strong>Monitoring &amp; Evaluation</strong><span>Health information systems · Quality assurance for M&amp;E · Innovative methods in data collection</span></div>
+        <div class="course"><strong>Geographic Information Systems</strong><span>Health geography: interpreting maps · creating maps</span></div>
+        <div class="course"><strong>Analyzing Disrupted Health Systems</strong><span>Health information in crisis settings</span></div>
+        <div class="course"><strong>Introduction to the MPH</strong><span>AI in global health studies · Literature search · Appraising a systematic review</span></div>
+        <div class="course"><strong>Statistical Methods in Epidemiology</strong><span>Sample size calculations · Survey sampling</span></div>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">Conference Talks</h3>
+        <div class="talk"><div class="title">Assessing the health workforce in Afghanistan</div><div class="where">European Congress on Tropical Medicine &amp; Global Health · Hamburg · 2025</div></div>
+        <div class="talk"><div class="title">Challenges and opportunities in operational epidemiological research in Afghanistan</div><div class="where">Research in Crisis Settings, American University of Beirut · 2025</div></div>
+        <div class="talk"><div class="title">Intersecting emergencies: disaster, conflict &amp; the strain on health systems</div><div class="where">Infectious Disease &amp; One Health Day, University of Tours · 2025</div></div>
+        <div class="talk"><div class="title">Climate, disasters and health in the era of climate change</div><div class="where">Climate Art Fusion Symposium · Amsterdam · 2025</div></div>
+        <div class="talk"><div class="title">Using routine health data to monitor childhood illness services in South Sudan</div><div class="where">European Congress on Tropical Medicine &amp; Global Health · Utrecht · 2023</div></div>
+        <div class="talk"><div class="title">Geospatial tools and data for health service delivery across the disaster cycle</div><div class="where">16th International Symposium on Geospatial Health, University of Twente · 2023</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEYOND WORK ===== -->
+  <section id="life">
+    <h2>Beyond Work</h2>
+    <p class="lead">History, geography, climate and economics keep me reading; sports and the outdoors keep me moving. These are the countries I've been to.</p>
+    <div class="map-stats">
+      <div><strong id="stat-countries">0</strong>countries</div>
+      <div><strong id="stat-continents">0</strong>continents</div>
+    </div>
+    <div class="map-box">
+      <svg id="world" viewBox="0 0 960 500" role="img" aria-label="World map of countries visited"></svg>
+      <div class="map-tip" id="map-tip"></div>
+      <p class="map-hint">Click a highlighted country to see photos.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <p class="lead">Happy to hear about collaborations, teaching or anything else on health data in crisis settings.</p>
+    <div class="contact-box">
+      <p><strong>KIT Institute:</strong> <a href="mailto:n.yaghmaei@kit.nl">n.yaghmaei@kit.nl</a></p>
+      <p><strong>UMC Utrecht:</strong> <a href="mailto:n.yaghmaei@umcutrecht.nl">n.yaghmaei@umcutrecht.nl</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/nimayagh/" target="_blank" rel="noopener">linkedin.com/in/nimayagh</a></p>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" onclick="if (event.target === this) this.classList.remove('open')">
+  <div class="modal-card">
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('modal').classList.remove('open')">×</button>
+    <h3 id="modal-title"></h3>
+    <p class="note" id="modal-note"></p>
+    <div class="modal-photos" id="modal-photos"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><div><img id="lb-img" alt=""><p id="lb-cap"></p></div></div>
+
+<footer>© <span id="yr"></span> Nima Yaghmaei · Amsterdam</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.more-btn').forEach(btn => {
+    const target = document.getElementById(btn.dataset.target);
+    const label = btn.textContent;
+    btn.addEventListener('click', () => {
+      const open = target.classList.toggle('show-all');
+      btn.textContent = open ? 'Show less' : label;
+      if (!open) target.scrollIntoView({ block: 'start' });
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+/* =========================================================
+   YOUR TRAVELS: edit this list.
+   - Write the country name in plain English.
+   - To add photos, put them in the images folder and list them like:
+       photos: [
+         { src: "images/nepal-1.jpg", caption: "Kathmandu, 2023" },
+         { src: "images/nepal-2.jpg", caption: "Annapurna" },
+       ]
+   - A country with no photos still shows on the map.
+   ========================================================= */
+const TRAVELS = [
+  // North America & Caribbean
+  { country: "Canada",             continent: "North America", photos: [
+      { src: "images/canada-1.jpg", caption: "Peyto Lake, Banff National Park" },
+  ]},
+  { country: "United States",      continent: "North America", photos: [] },
+  { country: "Mexico",             continent: "North America", photos: [] },
+  { country: "Cuba",               continent: "North America", photos: [] },
+  { country: "Dominican Republic", continent: "North America", photos: [] },
+  { country: "Puerto Rico",        continent: "North America", photos: [] },
+  // South America
+  { country: "Ecuador",            continent: "South America", photos: [] },
+  // Europe
+  { country: "Netherlands",        continent: "Europe", photos: [] },
+  { country: "Belgium",            continent: "Europe", photos: [] },
+  { country: "Germany",            continent: "Europe", photos: [] },
+  { country: "France",             continent: "Europe", photos: [] },
+  { country: "Spain",              continent: "Europe", photos: [] },
+  { country: "Portugal",           continent: "Europe", photos: [] },
+  { country: "United Kingdom",     continent: "Europe", photos: [] },
+  { country: "Ireland",            continent: "Europe", photos: [] },
+  { country: "Italy",              continent: "Europe", photos: [] },
+  { country: "San Marino",         continent: "Europe", photos: [] },
+  { country: "Vatican",            continent: "Europe", photos: [] },
+  { country: "Slovakia",           continent: "Europe", photos: [] },
+  { country: "Slovenia",           continent: "Europe", photos: [] },
+  { country: "Croatia",            continent: "Europe", photos: [] },
+  { country: "Bosnia and Herzegovina", continent: "Europe", photos: [] },
+  { country: "Serbia",             continent: "Europe", photos: [] },
+  { country: "Hungary",            continent: "Europe", photos: [] },
+  { country: "Poland",             continent: "Europe", photos: [] },
+  { country: "Greece",             continent: "Europe", photos: [] },
+  { country: "Bulgaria",           continent: "Europe", photos: [] },
+  { country: "North Macedonia",    continent: "Europe", photos: [] },
+  { country: "Kosovo",             continent: "Europe", photos: [] },
+  { country: "Montenegro",         continent: "Europe", photos: [] },
+  { country: "Austria",            continent: "Europe", photos: [] },
+  { country: "Czech Republic",     continent: "Europe", photos: [] },
+  { country: "Romania",            continent: "Europe", photos: [] },
+  // Africa
+  { country: "Morocco",            continent: "Africa", photos: [] },
+  { country: "Ethiopia",           continent: "Africa", photos: [] },
+  // Asia
+  { country: "Lebanon",            continent: "Asia", photos: [] },
+  { country: "United Arab Emirates", continent: "Asia", photos: [] },
+  { country: "Afghanistan",        continent: "Asia", photos: [] },
+  { country: "Iran",               continent: "Asia", photos: [] },
+  { country: "Uzbekistan",         continent: "Asia", photos: [] },
+  { country: "Tajikistan",         continent: "Asia", photos: [] },
+  { country: "Kyrgyzstan",         continent: "Asia", photos: [] },
+  { country: "India",              continent: "Asia", photos: [] },
+  { country: "Nepal",              continent: "Asia", photos: [] },
+  { country: "Thailand",           continent: "Asia", photos: [] },
+  { country: "Malaysia",           continent: "Asia", photos: [] },
+  { country: "Singapore",          continent: "Asia", photos: [] },
+  { country: "Indonesia",          continent: "Asia", photos: [] },
+  { country: "China",              continent: "Asia", photos: [] },
+  { country: "Hong Kong",          continent: "Asia", photos: [] },
+  { country: "Taiwan",             continent: "Asia", photos: [] },
+  { country: "South Korea",        continent: "Asia", photos: [] },
+  // Oceania
+  { country: "Australia",          continent: "Oceania", photos: [] },
+];
+
+/* Names the map spells differently */
+const ALIASES = {
+  "South Sudan": "S. Sudan", "United States": "United States of America", "USA": "United States of America",
+  "DR Congo": "Dem. Rep. Congo", "Democratic Republic of the Congo": "Dem. Rep. Congo",
+  "Central African Republic": "Central African Rep.", "Bosnia and Herzegovina": "Bosnia and Herz.", "Bosnia": "Bosnia and Herz.",
+  "Dominican Republic": "Dominican Rep.", "Czech Republic": "Czechia", "Ivory Coast": "Côte d'Ivoire",
+  "Eswatini": "eSwatini", "UK": "United Kingdom", "England": "United Kingdom", "Scotland": "United Kingdom",
+  "North Macedonia": "Macedonia", "Equatorial Guinea": "Eq. Guinea", "Solomon Islands": "Solomon Is.",
+  "Western Sahara": "W. Sahara", "Korea": "South Korea", "Vatican City": "Vatican"
+};
+
+(function () {
+  const byMapName = new Map(TRAVELS.map(t => [ALIASES[t.country] || t.country, t]));
+  document.getElementById('stat-countries').textContent = TRAVELS.length;
+  document.getElementById('stat-continents').textContent = new Set(TRAVELS.map(t => t.continent)).size;
+
+  const svg = d3.select('#world');
+  const tip = document.getElementById('map-tip');
+  const box = document.querySelector('.map-box');
+  const modal = document.getElementById('modal');
+
+  function openCountry(t) {
+    document.getElementById('modal-title').textContent = t.country;
+    document.getElementById('modal-note').textContent = t.photos.length
+      ? t.photos.length + ' photo' + (t.photos.length > 1 ? 's' : '')
+      : 'Photos coming soon.';
+    const grid = document.getElementById('modal-photos');
+    grid.innerHTML = t.photos.map(p =>
+      `<figure data-src="${p.src}" data-cap="${p.caption || ''}"><img src="${p.src}" alt="${p.caption || t.country}" loading="lazy"
+         onerror="this.outerHTML='<div class=&quot;empty&quot;>photo missing</div>'"><figcaption>${p.caption || ''}</figcaption></figure>`).join('');
+    grid.querySelectorAll('figure').forEach(f => f.addEventListener('click', () => {
+      if (!f.querySelector('img')) return;
+      document.getElementById('lb-img').src = f.dataset.src;
+      document.getElementById('lb-cap').textContent = f.dataset.cap;
+      document.getElementById('lightbox').classList.add('open');
+    }));
+    modal.classList.add('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('open'); modal.classList.remove('open'); }
+  });
+
+  function attach(sel) {
+    sel.on('mousemove', (e, d) => {
+        const r = box.getBoundingClientRect();
+        tip.textContent = byMapName.get(d.properties.name).country;
+        tip.style.left = (e.clientX - r.left + 12) + 'px';
+        tip.style.top = (e.clientY - r.top - 28) + 'px';
+        tip.style.opacity = 1;
+      })
+      .on('mouseleave', () => tip.style.opacity = 0)
+      .on('click', (e, d) => { tip.style.opacity = 0; openCountry(byMapName.get(d.properties.name)); });
+  }
+
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(world => {
+    const countries = topojson.feature(world, world.objects.countries).features
+      .filter(f => f.properties.name !== 'Antarctica');
+    const fc = { type: 'FeatureCollection', features: countries };
+    const projection = d3.geoNaturalEarth1().fitWidth(950, fc);
+    const path = d3.geoPath(projection);
+    const [[x0, y0], [x1, y1]] = path.bounds(fc);
+    svg.attr('viewBox', `${x0 - 5} ${y0 - 5} ${x1 - x0 + 10} ${y1 - y0 + 10}`);
+
+    svg.selectAll('path.country').data(countries).join('path')
+      .attr('d', path)
+      .attr('class', d => 'country' + (byMapName.has(d.properties.name) ? ' visited' : ''));
+    attach(svg.selectAll('path.visited'));
+
+    // Tiny places (Singapore, Vatican, San Marino, Hong Kong...) get a dot so they can be seen and clicked
+    const tiny = countries.filter(f => byMapName.has(f.properties.name) && path.area(f) < 8);
+    attach(svg.selectAll('circle.dot').data(tiny).join('circle')
+      .attr('class', 'dot visited')
+      .attr('r', 3.2)
+      .attr('cx', d => path.centroid(d)[0])
+      .attr('cy', d => path.centroid(d)[1]));
+
+    const names = new Set(countries.map(f => f.properties.name));
+    TRAVELS.forEach(t => { if (!names.has(ALIASES[t.country] || t.country)) console.warn('Not found on map:', t.country); });
+  });
+})();
+</script>
+</body>
+</html>
