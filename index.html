@@ -49,7 +49,10 @@
   .lead { color: var(--muted); margin: 0 0 36px; max-width: 640px; }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; padding-top: 80px; }
+  .hero { padding-top: 8px; }
+  .photo-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px; }
+  .photo-strip img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); display: block; cursor: zoom-in; transition: transform .2s; }
+  .photo-strip img:hover { transform: translateY(-3px); }
   .photo {
     width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
     background: var(--accent-soft); display: grid; place-items: center;
@@ -105,7 +108,9 @@
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   .course { margin-bottom: 18px; }
   .course strong { display: block; }
-  .course span { color: var(--muted); font-size: 15px; }
+  .course { margin-bottom: 22px; }
+  .course ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .course li { margin: 2px 0; }
   .talk { padding: 14px 0; border-top: 1px solid var(--line); }
   .talk .title { font-weight: 600; }
   .talk .where { color: var(--muted); font-size: 14px; }
@@ -148,7 +153,6 @@
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 24px; }
 
   @media (max-width: 760px) {
-    .tagline { text-align: left; margin-left: auto; margin-right: auto; }
     body { font-size: 16px; }
     .menu-btn { display: block; }
     .nav-links {
@@ -157,10 +161,11 @@
     }
     .nav-links.open { display: flex; }
     .nav-links a { display: block; padding: 12px 24px; }
-    .hero { grid-template-columns: 1fr; gap: 24px; text-align: center; padding-top: 48px; }
+    .hero { padding-top: 0; }
+    .photo-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .photo-strip img { scroll-snap-align: start; }
     .photo { width: 180px; height: 180px; margin: 0 auto; font-size: 56px; }
     .hero h1 { font-size: 40px; }
-    .socials { justify-content: center; }
     .about, .two-col { grid-template-columns: 1fr; }
     .modal-photos { grid-template-columns: 1fr 1fr; }
     section { padding: 52px 0; }
@@ -189,11 +194,6 @@
   <!-- ===== ABOUT ===== -->
   <section id="about">
     <div class="hero">
-      <div class="photo">
-        <!-- Put your photo in the images folder as profile.jpg -->
-        <img src="images/profile.jpg" alt="Nima Yaghmaei" onerror="this.remove()">
-        <span aria-hidden="true">NY</span>
-      </div>
       <div>
         <h1>Nima Yaghmaei</h1>
         <p class="role">Epidemiologist · KIT Institute<br>PhD Candidate · UMC Utrecht</p>
@@ -206,15 +206,22 @@
         </div>
       </div>
     </div>
+    <div class="photo-strip">
+      <img src="images/me-1.jpg" alt="By the river">
+      <img src="images/me-2.jpg" alt="Presenting a poster on Afghanistan's health workforce">
+      <img src="images/me-3.jpg" alt="Teaching at KIT">
+      <img src="images/me-4.jpg" alt="Breakfast by the rapids">
+      <img src="images/me-5.jpg" alt="Peyto Lake, Banff National Park">
+    </div>
 
     <div class="about">
       <div>
-        <p>I'm a Canadian epidemiologist based in Amsterdam. My work sits where health data meets crisis: how health systems keep working during conflict and disaster, and how evidence can actually reach the people making decisions there.</p>
-        <p>At the KIT Institute I work on nutrition, health system resilience, and monitoring and evaluation, with much of my recent research focused on Afghanistan. I'm part of KIT's Centre for Health Systems in Fragile &amp; Conflict-Affected Settings and the Crisis and Conflict Epidemiology Lab.</p>
+        <p>I am a Canadian epidemiologist at the KIT Institute in Amsterdam and a PhD candidate at the Julius Center for Health Sciences and Primary Care, Utrecht University. My work focuses on applied epidemiology in crisis- and conflict-affected settings, with an emphasis on strengthening health systems and informing decision-making through data.</p>
+        <p>At KIT, I work across nutrition, health system resilience, and monitoring and evaluation, applying epidemiological methods to improve the design and implementation of global health programmes. In recent years, much of my work has focused on health system research in Afghanistan. I also contribute to expanding KIT’s expertise in fragile and conflict-affected settings as a member of the Centre for Health Systems in Fragile &amp; Conflict-Affected Settings and the Crisis and Conflict Epidemiology Lab.</p>
       </div>
       <div>
-        <p>I'm also doing a PhD at the Julius Center, UMC Utrecht, on <em>harnessing and utilizing health data for evidence-informed decision-making in crisis settings</em>, drawing on work in South Sudan and Afghanistan. I'm supervised by Dr. Joyce Browne, Dr. Sandra Alba and Dr. Amrish Baidjoe.</p>
-        <p>Before KIT, I advised nutrition programmes in eastern Ethiopia and worked at the Centre for Research on the Epidemiology of Disasters (CRED) in Brussels. Outside work, you'll find me reading history, studying maps, playing sports or somewhere outdoors.</p>
+        <p>In parallel, I am pursuing a PhD at UMC Utrecht under the supervision of Dr. Joyce Browne, Dr. Sandra Alba, and Dr. Amrish Baidjoe. My doctoral research, “Harnessing and Utilizing Health Data for Evidence-Informed Decision-Making in Crisis Settings,” draws on my applied epidemiological work with NGOs and multilateral organisations in South Sudan and Afghanistan.</p>
+        <p>Prior to moving to the Netherlands, I worked as an advisor to nutrition programmes in eastern Ethiopia and as a project officer at the Centre for Research on the Epidemiology of Disasters, based in Brussels.</p>
       </div>
     </div>
   </section>
@@ -294,6 +301,10 @@
     <p class="lead">Evaluations, surveys and health system assessments across 12 countries, mostly with KIT, UNICEF, WHO and ministries of health.</p>
 
     <div class="grid" id="project-grid">
+      <div class="card"><span class="meta">2026 · AFGHANISTAN</span>
+        <h3>BPHS child vaccination monitoring survey</h3>
+        <p>Epidemiologist. Developing the data collection tools and analysing the impact of boosted child vaccination programmes.</p>
+        <div class="tags"><span class="tag">Gates Foundation</span><span class="tag">KIT</span></div></div>
       <div class="card"><span class="meta">2025 · AFGHANISTAN</span>
         <h3>Disaster impact mapping for health facilities</h3>
         <p>Project lead. Developed a method to assess disaster risk to Afghan hospitals, producing direct and indirect risk maps and tools for operational decisions.</p>
@@ -314,7 +325,7 @@
         <h3>Afghanistan Health Survey</h3>
         <p>Nutrition technical lead on a nationally representative survey of nutrition, maternal and child health: anthropometric data quality and training of trainers.</p>
         <div class="tags"><span class="tag">USAID</span><span class="tag">Gavi</span><span class="tag">Gates Foundation</span></div></div>
-      <div class="card"><span class="meta">2023 · AFGHANISTAN</span>
+      <div class="card extra"><span class="meta">2023 · AFGHANISTAN</span>
         <h3>Safe-Prep tool</h3>
         <p>Principal investigator. A simplified disaster-preparedness assessment for health facilities, built through a Delphi process with international experts.</p>
         <div class="tags"><span class="tag">CRIMEDIM</span><span class="tag">KIT</span></div></div>
@@ -368,7 +379,7 @@
         <p>Nutrition advisor on a programme combining community education, WASH construction and agricultural development.</p>
         <div class="tags"><span class="tag">CARE Canada</span><span class="tag">Cuso</span></div></div>
     </div>
-    <button class="more-btn" data-target="project-grid">Show all 18 projects</button>
+    <button class="more-btn" data-target="project-grid">Show all 19 projects</button>
   </section>
 
   <!-- ===== TEACHING & TALKS ===== -->
@@ -377,13 +388,46 @@
     <p class="lead">I teach on the Master of Public Health programme at KIT and present at conferences on health systems, disasters and geospatial health.</p>
     <div class="two-col">
       <div>
-        <h3 class="sub" style="margin-top:0">Lectures at KIT</h3>
-        <div class="course"><strong>Basic Research Methods</strong><span>Measures of disease occurrence · Measures of impact · Estimating with statistical confidence · Association, causality &amp; risk</span></div>
-        <div class="course"><strong>Monitoring &amp; Evaluation</strong><span>Health information systems · Quality assurance for M&amp;E · Innovative methods in data collection</span></div>
-        <div class="course"><strong>Geographic Information Systems</strong><span>Health geography: interpreting maps · creating maps</span></div>
-        <div class="course"><strong>Analyzing Disrupted Health Systems</strong><span>Health information in crisis settings</span></div>
-        <div class="course"><strong>Introduction to the MPH</strong><span>AI in global health studies · Literature search · Appraising a systematic review</span></div>
-        <div class="course"><strong>Statistical Methods in Epidemiology</strong><span>Sample size calculations · Survey sampling</span></div>
+        <h3 class="sub" style="margin-top:0">Teaching</h3>
+        <div class="course"><strong>Course: Basic Research Methods</strong>
+          <ul>
+            <li>Measures of Disease Occurrence</li>
+            <li>Measures of Impact</li>
+            <li>Estimating with Statistical Confidence</li>
+            <li>Association, Causality &amp; Risk</li>
+          </ul>
+        </div>
+        <div class="course"><strong>Course: Monitoring &amp; Evaluation</strong>
+          <ul>
+            <li>Health Information Systems</li>
+            <li>Quality Assurance for M&amp;E</li>
+            <li>Innovative Methods in Data Collection (Debate)</li>
+          </ul>
+        </div>
+        <div class="course"><strong>Course: Geographic Information Systems</strong>
+          <ul>
+            <li>Health Geography: Interpretation of Maps</li>
+            <li>Health Geography: Creating Maps</li>
+          </ul>
+        </div>
+        <div class="course"><strong>Course: Analyzing Disrupted Health Systems</strong>
+          <ul>
+            <li>Health Information in Crisis Settings</li>
+          </ul>
+        </div>
+        <div class="course"><strong>Course: Introduction to Program</strong>
+          <ul>
+            <li>Artificial Intelligence in Global Health Studies</li>
+            <li>Literature Search</li>
+            <li>Appraising a Systematic Review</li>
+          </ul>
+        </div>
+        <div class="course"><strong>Course: Statistical Methods in Epidemiology</strong>
+          <ul>
+            <li>Sample Size Calculations</li>
+            <li>Survey Sampling</li>
+          </ul>
+        </div>
       </div>
       <div>
         <h3 class="sub" style="margin-top:0">Conference Talks</h3>
@@ -400,7 +444,7 @@
   <!-- ===== BEYOND WORK ===== -->
   <section id="life">
     <h2>Beyond Work</h2>
-    <p class="lead">History, geography, climate and economics keep me reading; sports and the outdoors keep me moving. These are the countries I've been to.</p>
+    <p class="lead">Beyond epidemiology, my interests are comprised of learning how history, geography, climate, and economics shape our world today. I love playing sports, spending time outdoors, traveling to the biggest cities or the most remote mountains, and ruminating in my anemoia.</p>
     <div class="map-stats">
       <div><strong id="stat-countries">0</strong>countries</div>
       <div><strong id="stat-continents">0</strong>continents</div>
@@ -439,6 +483,11 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.photo-strip img').forEach(img => img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-cap').textContent = img.alt;
+    document.getElementById('lightbox').classList.add('open');
+  }));
   document.querySelectorAll('.more-btn').forEach(btn => {
     const target = document.getElementById(btn.dataset.target);
     const label = btn.textContent;
