@@ -69,7 +69,7 @@
     padding: 6px 14px; font-size: 14px; color: var(--ink);
   }
   .pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-  .about { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .about { margin-top: 48px; max-width: 760px; }
   .about p { margin: 0 0 14px; }
 
   /* cards */
@@ -166,7 +166,7 @@
     .photo-strip img { scroll-snap-align: start; }
     .photo { width: 180px; height: 180px; margin: 0 auto; font-size: 56px; }
     .hero h1 { font-size: 40px; }
-    .about, .two-col { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
     .modal-photos { grid-template-columns: 1fr 1fr; }
     section { padding: 52px 0; }
   }
@@ -216,10 +216,8 @@
 
     <div class="about">
       <div>
-        <p>I am a Canadian epidemiologist at the KIT Institute in Amsterdam and a PhD candidate at the Julius Center for Health Sciences and Primary Care, Utrecht University. My work focuses on applied epidemiology in crisis- and conflict-affected settings, with an emphasis on strengthening health systems and informing decision-making through data.</p>
-        <p>At KIT, I work across nutrition, health system resilience, and monitoring and evaluation, applying epidemiological methods to improve the design and implementation of global health programmes. In recent years, much of my work has focused on health system research in Afghanistan. I also contribute to expanding KIT’s expertise in fragile and conflict-affected settings as a member of the Centre for Health Systems in Fragile &amp; Conflict-Affected Settings and the Crisis and Conflict Epidemiology Lab.</p>
-      </div>
-      <div>
+        <p>I am a Canadian <strong>epidemiologist</strong> at the KIT Institute in Amsterdam and a PhD candidate at the Julius Center for Health Sciences and Primary Care, Utrecht University. My work focuses on <strong>applied epidemiology in crisis- and conflict-affected settings</strong>, with an emphasis on strengthening health systems and informing decision-making through data.</p>
+        <p>At KIT, I work across nutrition, health system resilience, and monitoring and evaluation, applying epidemiological methods to improve the design and implementation of global health programmes. In recent years, much of my work has focused on health system research in Afghanistan. I also contribute to expanding KIT’s expertise in <strong>fragile and conflict-affected settings</strong> as a member of the Centre for Health Systems in Fragile &amp; Conflict-Affected Settings and the <strong>Crisis and Conflict Epidemiology Lab</strong>.</p>
         <p>In parallel, I am pursuing a PhD at UMC Utrecht under the supervision of Dr. Joyce Browne, Dr. Sandra Alba, and Dr. Amrish Baidjoe. My doctoral research, “Harnessing and Utilizing Health Data for Evidence-Informed Decision-Making in Crisis Settings,” draws on my applied epidemiological work with NGOs and multilateral organisations in South Sudan and Afghanistan.</p>
         <p>Prior to moving to the Netherlands, I worked as an advisor to nutrition programmes in eastern Ethiopia and as a project officer at the Centre for Research on the Epidemiology of Disasters, based in Brussels.</p>
       </div>
@@ -485,7 +483,7 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.querySelectorAll('.photo-strip img').forEach(img => img.addEventListener('click', () => {
     document.getElementById('lb-img').src = img.src;
-    document.getElementById('lb-cap').textContent = img.alt;
+    document.getElementById('lb-cap').textContent = '';
     document.getElementById('lightbox').classList.add('open');
   }));
   document.querySelectorAll('.more-btn').forEach(btn => {
@@ -515,6 +513,8 @@ const TRAVELS = [
   // North America & Caribbean
   { country: "Canada",             continent: "North America", photos: [
       { src: "images/canada-1.jpg", caption: "Peyto Lake, Banff National Park" },
+      { src: "images/me-1.jpg", caption: "" },
+      { src: "images/me-4.jpg", caption: "" },
   ]},
   { country: "United States",      continent: "North America", photos: [] },
   { country: "Mexico",             continent: "North America", photos: [] },
@@ -524,9 +524,13 @@ const TRAVELS = [
   // South America
   { country: "Ecuador",            continent: "South America", photos: [] },
   // Europe
-  { country: "Netherlands",        continent: "Europe", photos: [] },
+  { country: "Netherlands",        continent: "Europe", photos: [
+      { src: "images/me-3.jpg", caption: "Teaching at KIT" },
+  ]},
   { country: "Belgium",            continent: "Europe", photos: [] },
-  { country: "Germany",            continent: "Europe", photos: [] },
+  { country: "Germany",            continent: "Europe", photos: [
+      { src: "images/me-2.jpg", caption: "Poster presentation, Hamburg" },
+  ]},
   { country: "France",             continent: "Europe", photos: [] },
   { country: "Spain",              continent: "Europe", photos: [] },
   { country: "Portugal",           continent: "Europe", photos: [] },
